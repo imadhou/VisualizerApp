@@ -1,0 +1,4 @@
+<div class="container">
+  <app-create-fully-connected ngClass="create" (onFormChanges)="creationDataChanges($event)"></app-create-fully-connected>
+  <app-visualize-fully-connected ngClass="visualize" [networkData]="networkSignal()"></app-visualize-fully-connected>
+</div>

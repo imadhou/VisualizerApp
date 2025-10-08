@@ -1,0 +1,68 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit($event)" class="form-container">
+
+  <!-- Input Layer -->
+  <div class="layer-section input-layer">
+    <h3>Input Layer</h3>
+    <mat-form-field appearance="outline">
+      <mat-label>Number of Neurons</mat-label>
+      <input matInput formControlName="inputSize" type="number">
+      <mat-error *ngIf="form.get('inputSize')?.hasError('required')">Required</mat-error>
+      <mat-error *ngIf="form.get('inputSize')?.hasError('min')">Must be greater than 0</mat-error>
+    </mat-form-field>
+  </div>
+
+  <!-- Hidden Layers -->
+  <div class="layer-section hidden-layers">
+    <div class="title">
+      <span>
+        <h3>Hidden Layers</h3>
+      </span>
+      <span>
+        <button mat-icon-button color="primary" type="button" (click)="addHiddenLayer()">
+          <mat-icon>add</mat-icon>
+        </button>
+      </span>
+    </div>
+
+
+    <div formArrayName="hiddenLayers">
+      <div *ngFor="let layer of reversedLayers; let i = index" [formGroupName]="hiddenLayers.controls.length - 1 - i" class="hidden-layer">
+
+        <mat-form-field appearance="outline">
+          <mat-label>Number of Neurons</mat-label>
+          <input matInput formControlName="outputSize" type="number">
+          <mat-error *ngIf="layer.get('outputSize')?.hasError('required')">Required</mat-error>
+          <mat-error *ngIf="layer.get('outputSize')?.hasError('min')">Must be greater than 0</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Activation Function</mat-label>
+          <mat-select formControlName="activationFunction">
+            <mat-option *ngFor="let func of activationFunctions" [value]="func">{{ func }}</mat-option>
+          </mat-select>
+          <mat-error *ngIf="layer.get('activationFunction')?.hasError('required')">Required</mat-error>
+        </mat-form-field>
+
+        <!-- Delete Layer Button -->
+        <button mat-icon-button color="warn" (click)="removeHiddenLayer(i)" [disabled]="!deleteEnabled">
+          <mat-icon>delete</mat-icon>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Loss Function -->
+  <div class="layer-section loss-function">
+    <h3>Loss Function</h3>
+    <mat-form-field appearance="outline">
+      <mat-label>Loss Function</mat-label>
+      <mat-select formControlName="lossFunction">
+        <mat-option *ngFor="let func of lossFunctions" [value]="func">{{ func }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <button mat-raised-button color="accent" type="submit" [disabled]="form.invalid">Submit</button>
+
+</form>

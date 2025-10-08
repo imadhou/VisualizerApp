@@ -1,0 +1,77 @@
+<mat-toolbar color="primary" class="navbar">
+  <!-- Logo -->
+  <span class="logo">
+    <mat-icon>auto_graph</mat-icon>
+    <a routerLink="/home">AI Explorer</a>
+  </span>
+
+  <!-- Desktop Navigation Links -->
+  <span class="nav-links">
+    <button mat-button color="accent" routerLink="/home">Home</button>
+
+    <!-- Neural Networks Submenu -->
+    <button mat-button *ngIf="isLoggedIn" color="accent" [matMenuTriggerFor]="neuralMenu">Neural Networks</button>
+    <mat-menu #neuralMenu="matMenu">
+      <button mat-menu-item routerLink="/neural-networks/fully-connected">My Networks</button>
+      <button mat-menu-item routerLink="/networks/create">Create a Network</button>
+    </mat-menu>
+
+    <!-- User Submenu with Icon -->
+    <button mat-button [matMenuTriggerFor]="userMenu">
+      <mat-icon>account_circle</mat-icon> <!-- Replace "User" text with an icon -->
+    </button>
+    <mat-menu #userMenu="matMenu">
+      <ng-container *ngIf="!isLoggedIn; else loggedInTemplate">
+        <button mat-menu-item routerLink="/users/register">Register</button>
+        <button mat-menu-item routerLink="/users/login">Login</button>
+      </ng-container>
+      <ng-template #loggedInTemplate>
+        <button mat-menu-item color="warn" (click)="logout()">Logout</button>
+      </ng-template>
+    </mat-menu>
+  </span>
+
+  <!-- Mobile Menu -->
+  <span class="mobile-menu">
+    <button mat-icon-button [matMenuTriggerFor]="menu">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item routerLink="/home">Home</button>
+
+      <!-- Neural Networks Submenu in Mobile -->
+      <button mat-menu-item [matMenuTriggerFor]="mobileNeuralMenu">Neural Networks</button>
+      <mat-menu #mobileNeuralMenu="matMenu">
+        <button mat-menu-item routerLink="/neural-networks/fully-connected">My Networks</button>
+        <button mat-menu-item routerLink="/networks/create">Create a Network</button>
+      </mat-menu>
+
+      <!-- User Submenu in Mobile -->
+      <button mat-menu-item [matMenuTriggerFor]="mobileUserMenu">
+        <mat-icon class="user-icon">account_circle</mat-icon> <!-- Replace "User" text with an icon for mobile -->
+      </button>
+      <mat-menu #mobileUserMenu="matMenu">
+        <ng-container *ngIf="!isLoggedIn; else loggedInMobileTemplate">
+          <button mat-menu-item routerLink="/users/register">Register</button>
+          <button mat-menu-item routerLink="/users/login">Login</button>
+        </ng-container>
+        <ng-template #loggedInMobileTemplate>
+          <button mat-menu-item color="warn" (click)="logout()">Logout</button>
+        </ng-template>
+      </mat-menu>
+    </mat-menu>
+  </span>
+
+  <!-- Logout Button for Desktop -->
+  <ng-template #loggedInTemplate>
+    <button mat-button color="warn" (click)="logout()">Logout</button>
+  </ng-template>
+
+  <!-- Logout Button for Mobile -->
+  <ng-template #loggedInMobileTemplate>
+    <button mat-menu-item color="warn" (click)="logout()">Logout</button>
+  </ng-template>
+</mat-toolbar>
+
+<!-- Router Outlet (Where Pages Load) -->
+<router-outlet></router-outlet>

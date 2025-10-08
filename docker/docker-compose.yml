@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0  # Use MySQL 8.0 (or change the version)
+    container_name: mysql_container
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword  # Change this for security
+      MYSQL_DATABASE: visualizer_db
+      MYSQL_USER: visualizer
+      MYSQL_PASSWORD: visualizer
+    ports:
+      - "3306:3306"  # Expose MySQL on port 3306
+    volumes:
+      - mysql_data:/var/lib/mysql  # Persist database data
+
+volumes:
+  mysql_data:
